@@ -362,14 +362,12 @@ export const weddingConfig = {
     secondaryImage: IMAGES.heroBackdrop,
   },
 
-  rsvp: {
+  contact: {
     /**
      * Configure your WhatsApp number in international format (digits only, no '+').
      * Example: 919820012345 for +91 98200 12345
      */
     whatsappNumber: '919820012345',
-    replyByDate: '15 January 2027',
-    contactDisplay: '+91 98200 12345',
   },
 
   music: {

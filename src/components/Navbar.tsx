@@ -12,8 +12,7 @@ const NAV_LINKS = [
 ] as const;
 
 /**
- * Sticky editorial top bar adhering strictly to the 3-zone contract:
- * [Single wordmark] — [5 single-line links] — [1 primary RSVP button]
+ * Sticky editorial top bar with wordmark and single-line navigation links.
  */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -65,31 +64,18 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Zone 3: 1 primary action + mobile drawer button */}
-        <div className="flex items-center gap-3 shrink-0">
-          <a
-            href="#rsvp"
-            className={`hidden sm:inline-flex items-center justify-center px-5 py-2 text-[12px] font-medium uppercase tracking-[0.16em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C49A45] ${
-              scrolled
-                ? 'bg-[#5B1426] text-[#FBF7F0] hover:bg-[#3A0E19]'
-                : 'bg-[#DFC27D] text-[#2A181B] hover:bg-[#EBD399]'
-            }`}
-          >
-            RSVP
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            className={`md:hidden inline-flex h-10 w-10 items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C49A45] ${
-              scrolled ? 'text-[#2A181B]' : 'text-[#FBF7F0]'
-            }`}
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+        {/* Mobile drawer button */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          className={`md:hidden inline-flex h-10 w-10 items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C49A45] ${
+            scrolled ? 'text-[#2A181B]' : 'text-[#FBF7F0]'
+          }`}
+        >
+          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
       {/* Mobile navigation drawer */}
@@ -104,23 +90,18 @@ export function Navbar() {
             className="md:hidden overflow-hidden bg-[#FBF7F0] text-[#2A181B] border-b border-[#C49A45]/30 shadow-lg"
           >
             <div className="flex flex-col px-6 py-5 gap-1">
-              {NAV_LINKS.map((item) => (
+              {NAV_LINKS.map((item, idx) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={handleLinkClick}
-                  className="py-3 border-b border-[#E8DAC5] font-serif text-xl text-[#2A181B] hover:text-[#5B1426] transition-colors"
+                  className={`py-3 font-serif text-xl text-[#2A181B] hover:text-[#5B1426] transition-colors ${
+                    idx < NAV_LINKS.length - 1 ? 'border-b border-[#E8DAC5]' : ''
+                  }`}
                 >
                   {item.label}
                 </a>
               ))}
-              <a
-                href="#rsvp"
-                onClick={handleLinkClick}
-                className="mt-4 inline-flex items-center justify-center bg-[#5B1426] text-[#FBF7F0] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] hover:bg-[#3A0E19] transition-colors"
-              >
-                RSVP Now
-              </a>
             </div>
           </motion.nav>
         )}

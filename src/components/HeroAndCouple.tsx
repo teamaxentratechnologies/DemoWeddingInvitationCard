@@ -114,14 +114,8 @@ export function HeroAndCouple() {
             className="mt-10 flex flex-wrap items-center justify-center gap-4"
           >
             <a
-              href="#rsvp"
-              className="bg-[#DFC27D] hover:bg-[#EBD399] text-[#2A181B] px-8 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-[0.16em] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              Confirm RSVP
-            </a>
-            <a
               href="#events"
-              className="border border-[#DFC27D]/65 hover:border-[#DFC27D] hover:bg-[#DFC27D]/12 text-[#FBF7F0] px-8 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-[0.16em] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC27D]"
+              className="bg-[#DFC27D] hover:bg-[#EBD399] text-[#2A181B] px-9 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-[0.16em] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               View Schedule
             </a>

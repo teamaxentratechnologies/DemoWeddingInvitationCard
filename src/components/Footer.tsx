@@ -12,7 +12,7 @@ interface FooterProps {
  * share/print/WhatsApp quick actions, and opening replay control.
  */
 export function Footer({ onShare, onReplayOpening }: FooterProps) {
-  const quickWhatsAppUrl = `https://wa.me/${weddingConfig.rsvp.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
+  const quickWhatsAppUrl = `https://wa.me/${weddingConfig.contact.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
     `Namaste! Reaching out regarding ${weddingConfig.couple.groomFirst} & ${weddingConfig.couple.brideFirst}'s wedding invitation.`
   )}`;
 

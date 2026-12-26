@@ -13,7 +13,6 @@ import { StoryTimeline } from './components/StoryTimeline';
 import { GallerySection } from './components/GallerySection';
 import { FamiliesSection } from './components/FamiliesSection';
 import { VenueSection } from './components/VenueSection';
-import { RsvpSection } from './components/RsvpSection';
 import { FloatingUtilities } from './components/FloatingUtilities';
 import { Footer } from './components/Footer';
 import { RoyalMonogramCrest } from './components/Ornaments';
@@ -166,7 +165,6 @@ export default function App() {
           <GallerySection />
           <FamiliesSection />
           <VenueSection />
-          <RsvpSection />
         </main>
         <Footer
           onShare={() => void handleShare()}
