@@ -1,0 +1,6 @@
+{
+  "name": "Aarav & Ananya — Royal Wedding Invitation",
+  "description": "A luxury Indian digital wedding invitation experience for Aarav Sharma and Ananya Deshmukh, celebrating in Pune on 15 February 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

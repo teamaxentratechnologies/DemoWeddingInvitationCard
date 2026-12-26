@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-ivory: #FBF7F0;
+  --color-cream: #F4ECE0;
+  --color-parchment: #E8DAC5;
+  --color-burgundy: #5B1426;
+  --color-burgundy-deep: #3A0E19;
+  --color-burgundy-night: #250810;
+  --color-gold: #C49A45;
+  --color-gold-light: #DFC27D;
+  --color-gold-dark: #8F6B24;
+  --color-blush: #E8CFC9;
+  --color-blush-soft: #F5EAE7;
+  --color-sage: #5E715C;
+  --color-sage-soft: #ECEFE9;
+  --color-ink: #2A181B;
+  --color-ink-muted: #5C4448;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-ivory);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Subtle paper grain overlay for authentic archival invitation feel */
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(143, 107, 36, 0.045) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(91, 20, 38, 0.025) 0.7px, var(--color-ivory) 0.7px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.paper-texture-cream {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(rgba(143, 107, 36, 0.05) 0.7px, transparent 0.7px);
+  background-size: 24px 24px;
+}
+
+/* Royal dark damask-inspired ambient surface */
+.royal-surface {
+  background-color: var(--color-burgundy-deep);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(196, 154, 69, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(196, 154, 69, 0.1), transparent 45%),
+    radial-gradient(rgba(223, 194, 125, 0.04) 0.75px, transparent 0.75px);
+  background-size: 100% 100%, 100% 100%, 30px 30px;
+}
+
+/* Subtle champagne metallic shimmer for monogram/dividers */
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #B08633 0%,
+    #E6CB88 32%,
+    #C49A45 50%,
+    #F0DA9E 68%,
+    #A27B2C 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer-text {
+    animation: none;
+    background-position: 50% center;
+  }
+}
+
+/* Printable wedding invitation styling */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #2A181B !important;
+  }
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  @page {
+    margin: 1.2cm;
+    size: A4 portrait;
+  }
+}
+
+/* 3D envelope perspective utilities */
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Refined custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4ECE0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C49A45;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8F6B24;
+}
